@@ -1,0 +1,14 @@
+{
+  "name": "claude-skills-directory",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "verify": "node scripts/verify.mjs",
+    "build": "node scripts/build.mjs",
+    "refresh": "node scripts/collect.mjs --fresh && node scripts/verify.mjs && node scripts/build.mjs && node scripts/images.mjs && node scripts/build.mjs",
+    "images": "node scripts/images.mjs",
+    "serve": "node scripts/serve.mjs",
+    "deploy": "git subtree push --prefix site origin gh-pages"
+  }
+}
