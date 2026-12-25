@@ -4,11 +4,13 @@ const D = new URL('../data/', import.meta.url);
 const read = f => JSON.parse(fs.readFileSync(new URL(f, D)));
 const cands = Object.values(read('candidates.json').repos), ver = read('verified.json');
 const opt = f => fs.existsSync(new URL(f, D)) ? read(f) : {};
+const fixedTopics = opt('topics.json'); // hand-set topics, for repos GitHub says little about
 const images = opt('images.json'), lines = opt('oneliners.json'); // oneliners.json: hand-written English lines
 const foreign = s => /[\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s);
-function oneLine(r) {
-  if (lines[r.name]) return lines[r.name];
-  let s = r.desc.replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu, '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim();
+const skillDesc = opt('skilldesc.json');
+const oneLine = r => lines[r.name] || shorten(r.desc) || shorten(skillDesc[r.name] || '');
+function shorten(text) {
+  let s = text.replace(/[\p{Extended_Pictographic}\ufe0f\u200d]/gu, '').replace(/https?:\S+/g, '').replace(/\s+/g, ' ').trim();
   const lead = s.split(/[\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u3000-\u30ff\u3400-\u9fff\uac00-\ud7af\uff00-\uffef]/)[0].replace(/[^.!?]*$/, x => x.length > 60 ? x : '') .trim();
   if (foreign(s) && lead.split(' ').length > 4) s = lead;
   if (foreign(s)) s = s.split(/[|｜·。\/\n]|(?<=[\u3400-\u9fff])\s|\s[-—]\s/).map(x => x.trim()).filter(x => !foreign(x) && x.split(' ').length > 3).sort((a, b) => b.length - a.length)[0] || '';
@@ -19,7 +21,7 @@ function oneLine(r) {
   s = s.trim().replace(/[.,;:]$/, '');
   return s && s[0].toUpperCase() + s.slice(1);
 }
-const PER_TOPIC = 250, MIN_STARS = 10;
+const PER_TOPIC = 1500, MIN_STARS = 10;
 
 // Order matters only for ties. Words match whole words; Chinese terms match anywhere.
 export const TOPICS = [
@@ -78,7 +80,7 @@ for (const r of cands.sort((a, b) => b.stars - a.stars)) {
   if (dup && dup.length > 40 && seen.has(dup)) { no('copy'); continue; }
   seen.add(dup);
   let t = topics(r, v);
-  const weak = t.includes('weak'); t = t.filter(x => x !== 'weak');
+  const weak = t.includes('weak'); t = fixedTopics[r.name] || t.filter(x => x !== 'weak');
   if (!t.length) { if (v.count >= 25) t.push('collections'); else { no('no clear topic'); continue; } }
   else if (v.count >= 100) t = weak ? ['collections', ...t].slice(0, 3) : [...t.slice(0, 2), 'collections'];
   const img = images[r.name];

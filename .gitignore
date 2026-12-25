@@ -3,3 +3,4 @@ data/verified.json
 data/.tmp/
 .env
 node_modules/
+data/candidates.tmp

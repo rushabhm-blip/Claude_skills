@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 const D = fileURLToPath(new URL('../data/', import.meta.url));
-const LIMIT = Number(process.argv[2] || 3000), WORKERS = 16;
+const LIMIT = Number(process.argv[2] || 50000), WORKERS = 16;
 const cands = Object.values(JSON.parse(fs.readFileSync(D + 'candidates.json')).repos);
 const outFile = D + 'verified.json';
 const out = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile)) : {};
@@ -16,7 +16,7 @@ const git = (args, timeout = 90000) => new Promise((ok, no) => execFile('git',
   { timeout, maxBuffer: 256e6, env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1' } },
   (e, so) => e ? no(e) : ok(so)));
 
-const queue = cands.filter(r => !r.fork && !r.archived && /^[\w.-]+\/[\w.-]+$/.test(r.name))
+const queue = cands.filter(r => !r.fork && !r.archived && r.stars >= 10 && /^[\w.-]+\/[\w.-]+$/.test(r.name))
   .sort((a, b) => b.stars - a.stars).slice(0, LIMIT).filter(r => out[r.name]?.pushed !== r.pushed);
 console.log('to check', queue.length);
 let n = 0;

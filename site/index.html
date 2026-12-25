@@ -74,7 +74,7 @@ const ALSO={'ui/ux':'design','ui':'design','ux':'design',ppt:'slide',powerpoint:
 const stem=w=>w.length>4?w.replace(/(ies|ing|s)$/,m=>m==='ies'?'y':''):w;
 const terms=q=>{const a=q.toLowerCase().split(/[\s,]+/).filter(Boolean),b=a.filter(w=>!STOP.has(w));return(b.length?b:a).map(stem)};
 const score=(r,ts)=>{let t=0;for(const w of ts){const hit=x=>(r.N.includes(x)?6:0)+(r.T.includes(x)?4:0)+(r.S.includes(x)?3:0)+(r.K.includes(x)?1:0);const s=Math.max(hit(w),ALSO[w]?hit(ALSO[w])*.8:0);if(!s)return 0;t+=s}return t*Math.log10(r.s+10)};
-const has=(s,x)=>(' '+s).search(new RegExp('[^a-z0-9]'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))>=0;
+const rx={},has=(s,x)=>(rx[x]??=new RegExp('[^a-z0-9]'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).test(s);
 const tile=r=>`<div>Skills inside${r.k.slice(0,3).map(k=>`<span>${esc(k)}</span>`).join('')}</div>`;
 const card=r=>{const [o,m]=r.n.split('/'),n=/^\.?(claude|agent|ai|codex)?[-_]?(code)?[-_]?(skills?|plugins?|agents?)$/i.test(m)?o+' '+m:m,u='https://github.com/'+esc(r.n);return`<li><a class="pic" href="${u}" target="_blank" rel="noopener" tabindex="-1" data-n="${esc(r.n)}">${r.i?`<img src="${esc(r.i)}" alt="${esc(r.a||'Example from '+n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:tile(r)}</a><div class="row"><h3><a href="${u}" target="_blank" rel="noopener" title="${esc(r.n)}">${esc(n)}</a></h3><b title="${r.s.toLocaleString()} GitHub stars">${fmt(r.s)}</b></div><p>${esc(r.o||'Skills: '+r.k.slice(0,4).join(', '))}</p><div class="meta">${r.c} skill${r.c>1?'s':''} · ${r.x?'Includes scripts':'No scripts'}</div><div class="act"><button data-copy="npx skills add ${esc(r.n)}" aria-label="Copy install command for ${esc(n)}">Copy install</button><button data-save="${esc(r.n)}" aria-pressed="${saved.has(r.n)}" aria-label="Save ${esc(n)}">${saved.has(r.n)?'Saved':'Save'}</button></div></li>`};
 $('list').addEventListener('error',e=>{const a=e.target.closest?.('.pic'),r=a&&D.repos.find(r=>r.n===a.dataset.n);if(r)a.innerHTML=tile(r)},true);
@@ -103,7 +103,7 @@ $('list').addEventListener('click',async e=>{const b=e.target.closest('button');
   else{const k=b.dataset.save;saved.has(k)?saved.delete(k):saved.add(k);try{localStorage.setItem('saved',JSON.stringify([...saved]))}catch{}
     b.textContent=saved.has(k)?'Saved':'Save';b.setAttribute('aria-pressed',saved.has(k));const s=$('nav').querySelector('[href="#saved"] span');if(s)s.textContent=saved.size}});
 fetch('repos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;for(const x of d.topics)names[x.id]=x.name;names.saved='Saved';
-  const box=s=>({includes:x=>has(s,x)});
+  const box=s=>({includes:x=>has(' '+s,x)});
   for(const r of d.repos){r.N=box(r.n.toLowerCase());r.S=box((r.o+' '+r.d).toLowerCase());r.K=box(r.k.join(' ').toLowerCase());r.T=box(r.t.map(x=>x+' '+names[x]).join(' ').toLowerCase())}
   $('intro').textContent=`${d.repos.length.toLocaleString()} GitHub repositories with real Claude skills inside, arranged by topic and ranked by stars.`;
   $('date').textContent='Data collected from GitHub on '+d.updated+'.';draw()}).catch(()=>{$('count').textContent='The directory could not load. Refresh to try again.'});
