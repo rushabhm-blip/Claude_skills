@@ -22,3 +22,7 @@ Being listed is not a security review. Read a skill before you install it.
 To suggest a repository, add its GitHub link to `data/extra.txt`. Hand-written descriptions live in `data/oneliners.json`.
 
 Images are linked from their original repositories and belong to their authors. Not affiliated with Anthropic or GitHub.
+
+## Automatic updates
+
+`.github/workflows/refresh.yml` refreshes and republishes the site every Sunday at about 2:00 am India time. It also runs when `data/extra.txt` changes, or from **Actions > Weekly refresh > Run workflow**. `scripts/check.mjs` stops a refresh from being published if the list shrinks unexpectedly.

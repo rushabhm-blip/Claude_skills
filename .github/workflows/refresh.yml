@@ -1,0 +1,65 @@
+name: Weekly refresh
+
+on:
+  schedule:
+    - cron: '30 20 * * 6' # Saturday 20:30 UTC = Sunday 2:00 am in India
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+  push: # also run when a repo is added by hand or this file changes
+    branches: [main]
+    paths: ['data/extra.txt', '.github/workflows/refresh.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # Remembers which repos were already checked, so later runs are much faster
+      - uses: actions/cache/restore@v6
+        with:
+          path: data/verified.json
+          key: verified-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: verified-
+
+      - name: Search GitHub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/collect.mjs --fresh && node scripts/deep.mjs --fresh
+      - name: Check each repo for real skills
+        run: node scripts/verify.mjs
+      - uses: actions/cache/save@v6
+        with:
+          path: data/verified.json
+          key: verified-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Build the list
+        run: |
+          node scripts/build.mjs
+          node scripts/describe.mjs
+          node scripts/images.mjs
+          node scripts/build.mjs
+      - name: Safety check
+        run: node scripts/check.mjs
+
+      - name: Publish
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site data
+          git diff --cached --quiet || git commit -m "Weekly refresh: $(node -p "JSON.parse(require('fs').readFileSync('site/repos.json')).repos.length") repositories"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          git subtree push --prefix site origin gh-pages
