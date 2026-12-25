@@ -1,5 +1,78 @@
 {
  "progen/p5-brush-skill": [
   "image"
+ ],
+ "Nyxera0x/blueprint": [
+  "architecture",
+  "image"
+ ],
+ "AlpacaLabsLLC/skills-for-architects": [
+  "architecture",
+  "design"
+ ],
+ "lukapiskorec/craftbot": [
+  "architecture",
+  "cad"
+ ],
+ "Mhrnqaruni/ai-agent-skill-architectural-concept-design": [
+  "architecture",
+  "cad"
+ ],
+ "Wangtielong/cad-to-3d": [
+  "architecture",
+  "cad"
+ ],
+ "op7418/guizang-yingzao-skill": [
+  "image",
+  "architecture"
+ ],
+ "constructelligence-lab/construction-agent-skills": [
+  "architecture"
+ ],
+ "FreekHeijting/Blender-Bonsai-ifcOpenshell-Sverchok-Claude-Skill-Package": [
+  "architecture",
+  "image"
+ ],
+ "feng082/fengge-cad-su": [
+  "architecture",
+  "cad"
+ ],
+ "leoyang1984/image-to-cad-skill": [
+  "architecture",
+  "cad"
+ ],
+ "alchaincyf/huashu-cad": [
+  "cad",
+  "architecture"
+ ],
+ "MeltFlexDevs/skills": [
+  "architecture",
+  "design"
+ ],
+ "liuqing0224/aia-review-skills": [
+  "architecture"
+ ],
+ "Bochyn/LiDAR-to-CAD": [
+  "architecture",
+  "cad"
+ ],
+ "Abhinavbwj/Claude-skills-for-Computational-Designers": [
+  "architecture",
+  "design"
+ ],
+ "andyluu98/vn-autocad-skill": [
+  "architecture",
+  "cad"
+ ],
+ "AshuaiStudio/DesignFirst-Pro": [
+  "architecture",
+  "cad"
+ ],
+ "delancy827/cad-skills": [
+  "cad",
+  "architecture"
+ ],
+ "AUTOM8LABS/mcp-connector-skills": [
+  "automation"
  ]
 }

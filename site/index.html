@@ -70,7 +70,7 @@ const PAGE=60;let D,names={},shown=PAGE,saved=new Set;
 try{saved=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
 const fmt=n=>n>=1000?(n/1000).toFixed(n<1e4?1:0).replace('.0','')+'k':n;
 const STOP=new Set('i a an the to for of and or in on my me with want need how do make create build edit some that can help skill skills claude'.split(' '));
-const ALSO={'ui/ux':'design','ui':'design','ux':'design',ppt:'slide',powerpoint:'slide',presentation:'slide',reel:'video',youtube:'video',excel:'spreadsheet',stock:'trading',website:'frontend'};
+const ALSO={'ui/ux':'design','ui':'design','ux':'design',ppt:'slide',powerpoint:'slide',presentation:'slide',reel:'video',youtube:'video',excel:'spreadsheet',stock:'trading',website:'frontend',architectural:'architecture',architect:'architecture',building:'architecture',house:'architecture',home:'architecture',blueprint:'architecture',interior:'architecture',drawing:'architecture',layout:'architecture'};
 const stem=w=>w.length>4?w.replace(/(ies|ing|s)$/,m=>m==='ies'?'y':''):w;
 const terms=q=>{const a=q.toLowerCase().split(/[\s,]+/).filter(Boolean),b=a.filter(w=>!STOP.has(w));return(b.length?b:a).map(stem)};
 const score=(r,ts)=>{let t=0;for(const w of ts){const hit=x=>(r.N.includes(x)?6:0)+(r.T.includes(x)?4:0)+(r.S.includes(x)?3:0)+(r.K.includes(x)?1:0);const s=Math.max(hit(w),ALSO[w]?hit(ALSO[w])*.8:0);if(!s)return 0;t+=s}return t*Math.log10(r.s+10)};

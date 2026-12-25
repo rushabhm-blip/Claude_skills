@@ -20,6 +20,9 @@ for (const k of keywords) queries.push([`${k} claude skill in:name,description,t
 // Making audio is under-described on GitHub, so it gets its own searches.
 for (const k of ['music', 'music generation', 'suno', 'song', 'text to speech', 'tts', 'elevenlabs', 'voiceover', 'voice cloning', 'sound effects', 'podcast', 'midi', 'ableton', 'audio']) queries.push([`${k} skill in:name,description,topics`, 1]);
 
+// Architecture and CAD, also hard to find with general searches.
+for (const k of ['floor plan', 'floorplan', 'architecture design building', 'architects', 'bim', 'revit', 'autocad', 'sketchup', 'ifc', 'interior design', 'cad', '户型', '建筑']) queries.push([`${k} skill in:name,description,topics`, 1]);
+
 const fresh = process.argv.includes('--fresh');
 const state = !fresh && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT)) : { done: [], repos: {} };
 for (const [q, pages] of queries) for (let page = 1; page <= pages; page++) {

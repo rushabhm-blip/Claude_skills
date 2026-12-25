@@ -204,5 +204,20 @@
  "waynefu2020/competitor-kol-radar": "Shows how competitors use influencers across social platforms",
  "codingSamss/all-my-ai-needs": "Skills shared across Claude Code, Codex and Antigravity",
  "all666666all/miaoxiang-music.skill": "Writes prompts, styles and lyrics for the MUSE SONG AI music app",
- "progen/p5-brush-skill": "Makes hand-drawn art in code: natural brush strokes, hatching and watercolour with p5.brush"
+ "progen/p5-brush-skill": "Makes hand-drawn art in code: natural brush strokes, hatching and watercolour with p5.brush",
+ "ZWD11/house-plan-designer": "Turns a floor plan image into a 2D and 3D home design page you can edit",
+ "Nyxera0x/blueprint": "Turns a sketch or floor plan into a 3D house that builds itself",
+ "liuqing0224/interior-design-skills": "15 interior design skills, from brief and floor plan to drawings and budget",
+ "Wangtielong/loong-proposal": "Turns a 3D building model into an interactive interior design proposal",
+ "jack20040828/kangmaojian-skills": "Reviews construction drawings and organises the review comments",
+ "Wonggeff/drawing-review-cn": "Finds problems and conflicts in a set of Chinese construction drawings",
+ "liuqing0224/aia-review-skills": "15 skills for checking building designs across disciplines",
+ "AshuaiStudio/DesignFirst-Pro": "Plans engineering spaces and produces the CAD drawings",
+ "delancy827/solidworks-skills": "Automates design work in SolidWorks",
+ "delancy827/cad-skills": "Automates drawing work in AutoCAD",
+ "NewbimAI/NewbimAI-CADViewer": "Views and measures DWG and DXF drawings on your own computer",
+ "Rain-dust/daihua-cad": "Takes a client drawing request to an editable DWG and PDF",
+ "andyluu98/vn-autocad-skill": "Produces house construction drawings to Vietnamese standards",
+ "santmun/autocad-claude-skills": "5 free AutoCAD skills for architecture, surveying, civil and more, in Spanish",
+ "heliopaivajr/civil-skills": "Skills for construction costing and BIM in Brazil"
 }

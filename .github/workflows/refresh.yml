@@ -13,6 +13,7 @@ permissions:
 
 concurrency:
   group: refresh
+  cancel-in-progress: true # a newer run replaces an older one
 
 jobs:
   refresh:
@@ -60,6 +61,6 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site data
           git diff --cached --quiet || git commit -m "Weekly refresh: $(node -p "JSON.parse(require('fs').readFileSync('site/repos.json')).repos.length") repositories"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main # fresh data wins
           git push origin HEAD:main
           git subtree push --prefix site origin gh-pages

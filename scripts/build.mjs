@@ -28,7 +28,9 @@ const PER_TOPIC = 1500, MIN_STARS = 10;
 export const TOPICS = [
   ['video', 'Video & animation', 'video videos remotion ffmpeg youtube shorts reels animation animated motion-design storyboard film cinematic subtitles hyperframes manim 视频 短剧 动画 剪辑'],
   ['design', 'UI/UX & design', 'ui ux ui-ux design designer design-system frontend figma tailwind css landing-page typography logo website web-design shadcn 设计'],
-  ['image', 'Images, 3D & art', 'image images image-generation photo illustration art blender 3d comfyui midjourney svg comic cad threejs 图片 生图 插画'],
+  ['image', 'Images, 3D & art', 'image images image-generation photo illustration art blender 3d comfyui midjourney svg comic threejs 图片 生图 插画'],
+  ['architecture', 'Architecture & floor plans', 'floor-plan floor-plans floorplan floorplans house-plan house-plans house-design home-design bim ifc revit archicad sketchup aec aeco interior-design interior-designer building-design architectural-design architectural-drawings architectural-plans architectural-rendering architectural-visualization archviz landscape-architecture landscape-design urban-planning urban-design construction-industry construction-drawings civil-engineering structural-engineering autocad 户型 建筑 室内 装修 施工图 平面图'],
+  ['cad', 'CAD & 3D printing', 'cad dxf dwg cadquery build123d openscad solidworks fusion-360 freecad onshape autocad 3d-printing 3d-print 3d-printable 3d-printer bambu mechanical-engineering mechanical-design parametric step-files gcode 机械'],
   ['audio', 'Make music & audio', 'audio music tts text-to-speech voiceover voice-over voice-cloning voice-generation song songs songwriting lyrics suno elevenlabs sound-effects sfx soundtrack midi ableton daw composer synth music-production ai-music sound-design soundscape 音乐 配音 作曲'],
   ['transcribe', 'Podcasts & transcription', 'podcast podcasts transcription transcribe transcribes transcript transcripts transcriber whisper whisperx dictation speech-to-text stt meeting-notes granola 语音 播客 转录'],
   ['marketing', 'Marketing & SEO', 'marketing seo geo ads advertising growth copywriting cro social-media linkedin twitter instagram tiktok xiaohongshu content-marketing 小红书 营销 公众号'],
@@ -59,6 +61,8 @@ function topics(r, v) {
   const s = re.map(ws => ws.reduce((t, w) => t + (w.test(name) ? 5 : 0) + (w.test(desc) ? 3 : 0)
     + Math.min(tags.filter(x => w.test(x)).length, 2) * 1.5
     + (skills.length ? 4 * skills.filter(x => w.test(x)).length / skills.length : 0), 0));
+  // Minecraft and smart-home cards mention floor plans but are not architecture tools.
+  if (/minecraft|home.assistant/i.test(r.name + ' ' + r.desc)) s[TOPICS.findIndex(t => t[0] === 'architecture')] = 0;
   const rank = s.map((x, i) => [x, i]).filter(x => x[0] >= 1.5).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
   if (!rank.length) return [];
   return rank.filter(x => x[0] >= rank[0][0] * .7).slice(0, 3).map(x => TOPICS[x[1]][0]).concat(rank[0][0] < 4 ? ['weak'] : []);
