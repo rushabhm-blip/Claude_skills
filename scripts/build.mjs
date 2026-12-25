@@ -21,6 +21,7 @@ function shorten(text) {
   s = s.trim().replace(/[.,;:]$/, '');
   return s && s[0].toUpperCase() + s.slice(1);
 }
+const BLOCK = new Set(['Sekolah76/syadagentic', 'jiayuqi7813/crack-open-models-dgx-spark']); // removed by hand
 const PER_TOPIC = 1500, MIN_STARS = 10;
 
 // Order matters only for ties. Words match whole words; Chinese terms match anywhere.
@@ -70,6 +71,7 @@ for (const r of cands.sort((a, b) => b.stars - a.stars)) {
   if (!v) { no('unchecked'); continue; }
   if (!v.count) { no(v.error ? 'error' : 'no SKILL.md'); continue; }
   if (/nsfw|porn|hentai|uncensored|onlyfans/i.test(r.name + ' ' + r.desc + ' ' + r.topics.join(' '))) { no('adult'); continue; }
+  if (BLOCK.has(r.name)) { no('blocked'); continue; }
   if (r.stars < MIN_STARS) { no('low stars'); continue; }
   if (Date.now() - new Date(r.pushed) > 365 * 864e5) { no('stale'); continue; }
   // The repo must say it is about skills; big apps that merely contain a SKILL.md are left out.
@@ -83,9 +85,10 @@ for (const r of cands.sort((a, b) => b.stars - a.stars)) {
   const weak = t.includes('weak'); t = fixedTopics[r.name] || t.filter(x => x !== 'weak');
   if (!t.length) { if (v.count >= 25) t.push('collections'); else { no('no clear topic'); continue; } }
   else if (v.count >= 100) t = weak ? ['collections', ...t].slice(0, 3) : [...t.slice(0, 2), 'collections'];
-  const img = images[r.name];
-  list.push({ n: r.name, o: oneLine(r), ...(img && { i: img.u, a: img.a }), d: r.desc.replace(/\s+/g, ' ').trim().slice(0, 220), s: r.stars, t, c: v.count, k: v.names.slice(0, 12),
-    x: v.scripts ? 1 : 0, p: v.plugin ? 1 : 0, u: r.pushed.slice(0, 10), l: r.license && r.license !== 'NOASSERTION' ? r.license : '' });
+  const img = images[r.name], line = oneLine(r), base = `https://raw.githubusercontent.com/${r.name}/HEAD/`;
+  // Short keys keep the file small: '~' stands for the repo's own raw file address.
+  list.push({ n: r.name, o: line, ...(img && { i: img.u.startsWith(base) ? '~' + img.u.slice(base.length) : img.u, ...(img.a && { a: img.a.slice(0, 80) }) }),
+    d: r.desc.replace(/\s+/g, ' ').trim().slice(0, 160).replace(line, ''), s: r.stars, t, c: v.count, k: v.names.slice(0, 6), x: v.scripts ? 1 : 0, u: r.pushed.slice(0, 10) });
 }
 const all = [...TOPICS.map(t => t.slice(0, 2)), ['collections', 'Big collections']];
 const count = {}, kept = list.filter(r => (count[r.t[0]] = (count[r.t[0]] || 0) + 1) <= PER_TOPIC);
