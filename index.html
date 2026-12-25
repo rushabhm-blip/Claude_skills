@@ -104,7 +104,7 @@ $('list').addEventListener('click',async e=>{const b=e.target.closest('button');
     b.textContent=saved.has(k)?'Saved':'Save';b.setAttribute('aria-pressed',saved.has(k));const s=$('nav').querySelector('[href="#saved"] span');if(s)s.textContent=saved.size}});
 fetch('repos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;for(const x of d.topics)names[x.id]=x.name;names.saved='Saved';
   const box=s=>({includes:x=>has(' '+s,x)});
-  for(const r of d.repos){r.N=box(r.n.toLowerCase());r.S=box((r.o+' '+r.d).toLowerCase());r.K=box(r.k.join(' ').toLowerCase());r.T=box(r.t.map(x=>x+' '+names[x]).join(' ').toLowerCase())}
+  for(const r of d.repos){if(r.i?.[0]==='~')r.i='https://raw.githubusercontent.com/'+r.n+'/HEAD/'+r.i.slice(1);r.N=box(r.n.toLowerCase());r.S=box((r.o+' '+r.d).toLowerCase());r.K=box(r.k.join(' ').toLowerCase());r.T=box(r.t.map(x=>x+' '+names[x]).join(' ').toLowerCase())}
   $('intro').textContent=`${d.repos.length.toLocaleString()} GitHub repositories with real Claude skills inside, arranged by topic and ranked by stars.`;
   $('date').textContent='Data collected from GitHub on '+d.updated+'.';draw()}).catch(()=>{$('count').textContent='The directory could not load. Refresh to try again.'});
 }</script></body></html>
