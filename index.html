@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Claude skills directory</title>
+<meta name="claude:search" content="A searchable directory of GitHub repositories containing Claude skills, arranged by topic and ranked by GitHub stars. Type a goal or pick a topic such as video, design or marketing, filter and sort, save favourites and copy an install command. Minimal black-and-white layout with a topic sidebar and a clean list; like an app store or awesome list for Claude skills.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0d);--ink:light-dark(#111113,#f3f3f4);--soft:light-dark(#67676e,#9b9ba3);--line:light-dark(#ebebed,#232326);--tint:light-dark(#f5f5f6,#19191b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:500;letter-spacing:-.025em;line-height:1.1;margin:0}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+header,.wrap,footer{padding-inline:max(20px,calc((100vw - 1160px)/2))}
+header{padding-block:clamp(48px,9vw,112px) clamp(32px,5vw,64px)}
+h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+header p{margin:18px 0 36px;max-width:52ch;color:var(--soft);font-size:18px}
+input[type=search]{appearance:none;width:100%;max-width:720px;height:60px;padding:0 24px;font-size:18px;border:1px solid transparent;border-radius:30px;background:var(--tint);transition:border-color .15s,background .15s}
+input[type=search]:focus{outline:0;border-color:var(--ink);background:var(--bg)}
+::placeholder{color:var(--soft);opacity:1}
+.wrap{display:grid;grid-template-columns:210px minmax(0,1fr);gap:72px;align-items:start}
+nav{position:sticky;top:0;max-height:100vh;overflow-y:auto;scrollbar-width:none;padding-block:20px}
+nav a{display:flex;justify-content:space-between;align-items:center;min-height:36px;color:var(--soft);text-decoration:none;font-size:15px;transition:color .15s}
+nav a:hover,nav a[aria-current]{color:var(--ink)}nav a[aria-current]{font-weight:600}
+nav a span{font-size:13px;font-weight:400;font-variant-numeric:tabular-nums;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:14px;font-size:14px;color:var(--soft)}
+.bar output{margin-right:auto}
+.bar label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.bar label:has(:checked){color:var(--ink)}
+.bar input{width:16px;height:16px;margin:0;accent-color:var(--ink)}
+select{height:44px;border:0;background:var(--bg);cursor:pointer}
+section{padding-block:28px 44px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:12px}
+h2{font-size:28px}.head a{padding-block:10px;font-size:14px;color:var(--soft);text-decoration:none;white-space:nowrap}.head a:hover{color:var(--ink)}
+ol{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:44px 28px}
+li{display:flex;flex-direction:column}
+.pic{display:flex;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--tint);margin-bottom:14px;text-decoration:none;outline:1px solid var(--line);outline-offset:-1px}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:top;transition:opacity .2s}.pic:hover img{opacity:.86}
+.pic div{margin:auto 0;padding:20px;width:100%;color:var(--soft);font-size:14px;line-height:1.7}.pic div span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h3{font-size:17px;letter-spacing:-.015em;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}h3 a{text-decoration:none}h3 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.row b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}.row b::before{content:"★";margin-right:5px;font-size:11px;color:var(--soft)}
+li p{margin:4px 0 8px;color:var(--soft);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.meta{margin-top:auto;font-size:13px;color:var(--soft)}
+.act{display:flex;gap:4px;margin:2px 0 0 -12px}
+.act button{min-height:44px;padding:0 12px;border:0;border-radius:22px;background:none;color:var(--soft);font-size:14px;cursor:pointer;transition:background .15s,color .15s}
+.act button:hover{background:var(--tint);color:var(--ink)}.act button[aria-pressed=true]{color:var(--ink);font-weight:600}
+#more{display:block;margin:0 auto 24px;height:48px;padding:0 28px;border:0;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;cursor:pointer}
+[hidden]{display:none!important}.empty{padding:48px 0;color:var(--soft)}
+footer{margin-top:48px;padding-block:40px 56px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}footer p{max-width:75ch;margin:0 0 12px}footer strong{color:var(--ink);font-weight:500}
+@media(max-width:860px){.bar select{order:-1}.bar output{order:-2}.wrap{display:block}nav{position:static;display:flex;gap:24px;overflow-x:auto;margin-inline:-20px;padding:0 20px;border-bottom:1px solid var(--line)}nav a{flex:none;gap:6px;min-height:48px;border-bottom:2px solid transparent}nav a[aria-current]{border-color:var(--ink)}}
+@media(max-width:600px){.bar{gap:0 20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><h1>Find the right Claude skill.</h1>
+<p id="intro">GitHub repositories with real Claude skills inside, arranged by topic and ranked by stars.</p>
+<input type="search" id="q" aria-label="Search skills" placeholder="Try “edit videos”" autocomplete="off">
+</header>
+<div class="wrap"><nav id="nav" aria-label="Topics"></nav><main><div class="bar"><output id="count" aria-live="polite">Loading the directory…</output>
+<label for="noscripts"><input type="checkbox" id="noscripts">No scripts inside</label>
+<label for="active"><input type="checkbox" id="active">Updated in last 60 days</label>
+<select id="sort" aria-label="Sort by"><option value="best">Top rated</option><option value="new">Recently updated</option><option value="many">Most skills</option></select></div>
+<div id="list"></div><button id="more" hidden>Show more</button></main></div>
+<footer><p><strong>Before you install:</strong> being listed means a SKILL.md file was found in the repository. It is not a security review. Read a skill before using it, especially one marked “Includes scripts”.</p>
+<p>“Rating” means GitHub stars, which measure popularity rather than quality. The install command uses the open-source <a href="https://github.com/vercel-labs/skills" style="color:inherit">skills</a> tool and needs Node.js. Topics are assigned automatically. Pictures come from each repository’s own README and belong to their authors. An independent list, not affiliated with Anthropic or GitHub.</p><p id="date"></p></footer>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const PAGE=60;let D,names={},shown=PAGE,saved=new Set;
+try{saved=new Set(JSON.parse(localStorage.getItem('saved')||'[]'))}catch{}
+const fmt=n=>n>=1000?(n/1000).toFixed(n<1e4?1:0).replace('.0','')+'k':n;
+const STOP=new Set('i a an the to for of and or in on my me with want need how do make create build edit some that can help skill skills claude'.split(' '));
+const ALSO={'ui/ux':'design','ui':'design','ux':'design',ppt:'slide',powerpoint:'slide',presentation:'slide',reel:'video',youtube:'video',excel:'spreadsheet',stock:'trading',website:'frontend'};
+const stem=w=>w.length>4?w.replace(/(ies|ing|s)$/,m=>m==='ies'?'y':''):w;
+const terms=q=>{const a=q.toLowerCase().split(/[\s,]+/).filter(Boolean),b=a.filter(w=>!STOP.has(w));return(b.length?b:a).map(stem)};
+const score=(r,ts)=>{let t=0;for(const w of ts){const hit=x=>(r.N.includes(x)?6:0)+(r.T.includes(x)?4:0)+(r.S.includes(x)?3:0)+(r.K.includes(x)?1:0);const s=Math.max(hit(w),ALSO[w]?hit(ALSO[w])*.8:0);if(!s)return 0;t+=s}return t*Math.log10(r.s+10)};
+const has=(s,x)=>(' '+s).search(new RegExp('[^a-z0-9]'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))>=0;
+const tile=r=>`<div>Skills inside${r.k.slice(0,3).map(k=>`<span>${esc(k)}</span>`).join('')}</div>`;
+const card=r=>{const [o,m]=r.n.split('/'),n=/^\.?(claude|agent|ai|codex)?[-_]?(code)?[-_]?(skills?|plugins?|agents?)$/i.test(m)?o+' '+m:m,u='https://github.com/'+esc(r.n);return`<li><a class="pic" href="${u}" target="_blank" rel="noopener" tabindex="-1" data-n="${esc(r.n)}">${r.i?`<img src="${esc(r.i)}" alt="${esc(r.a||'Example from '+n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`:tile(r)}</a><div class="row"><h3><a href="${u}" target="_blank" rel="noopener" title="${esc(r.n)}">${esc(n)}</a></h3><b title="${r.s.toLocaleString()} GitHub stars">${fmt(r.s)}</b></div><p>${esc(r.o||'Skills: '+r.k.slice(0,4).join(', '))}</p><div class="meta">${r.c} skill${r.c>1?'s':''} · ${r.x?'Includes scripts':'No scripts'}</div><div class="act"><button data-copy="npx skills add ${esc(r.n)}" aria-label="Copy install command for ${esc(n)}">Copy install</button><button data-save="${esc(r.n)}" aria-pressed="${saved.has(r.n)}" aria-label="Save ${esc(n)}">${saved.has(r.n)?'Saved':'Save'}</button></div></li>`};
+$('list').addEventListener('error',e=>{const a=e.target.closest?.('.pic'),r=a&&D.repos.find(r=>r.n===a.dataset.n);if(r)a.innerHTML=tile(r)},true);
+const sorters={best:(a,b)=>b.s-a.s,new:(a,b)=>b.u.localeCompare(a.u)||b.s-a.s,many:(a,b)=>b.c-a.c};
+function draw(){
+  const h=location.hash.slice(1),t=names[h]||h==='saved'?h:'',ts=terms($('q').value),by=$('sort').value,cut=Date.now()-60*864e5;
+  let L=D.repos.filter(r=>(!$('noscripts').checked||!r.x)&&(!$('active').checked||new Date(r.u)>cut));
+  if(ts.length){L=L.map(r=>[score(r,ts),r]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+  const n={'':L.length,saved:L.filter(r=>saved.has(r.n)).length};for(const r of L)for(const x of r.t)n[x]=(n[x]||0)+1;
+  $('nav').innerHTML=[['','All topics'],...D.topics.map(x=>[x.id,x.name]),['saved','Saved']].map(([i,l])=>`<a href="#${i}"${i===t?' aria-current="page"':''}>${esc(l)}<span>${n[i]||0}</span></a>`).join('');
+  if(t==='saved')L=L.filter(r=>saved.has(r.n));else if(t)L=L.filter(r=>r.t.includes(t));
+  if(!ts.length||by!=='best')L.sort(sorters[by]);
+  if(!ts.length&&by==='best'&&t&&t!=='saved')L.sort((a,b)=>(b.t[0]===t)-(a.t[0]===t)||b.s-a.s);
+  $('count').textContent=`${L.length.toLocaleString()} repositor${L.length===1?'y':'ies'}`;
+  if(!t&&!ts.length){
+    $('list').innerHTML=D.topics.map(x=>[x,L.filter(r=>r.t[0]===x.id)]).filter(x=>x[1].length).map(([x,g])=>`<section><div class="head"><h2>${esc(x.name)}</h2><a href="#${x.id}">See all ${n[x.id]}</a></div><ol>${g.slice(0,6).map(card).join('')}</ol></section>`).join('');
+    $('more').hidden=true;return}
+  $('list').innerHTML=L.length?`<section><div class="head"><h2>${t?esc(names[t]):'Search results'}</h2></div><ol>${L.slice(0,shown).map(card).join('')}</ol></section>`:`<p class="empty">${t==='saved'&&!ts.length?'Nothing saved yet. Press Save on any repository to keep it here.':'No matches. Try fewer words, another topic, or clear the filters.'}</p>`;
+  $('more').hidden=L.length<=shown}
+const reset=()=>{shown=PAGE;if(D)draw()};
+$('q').addEventListener('input',reset);for(const i of['noscripts','active','sort'])$(i).addEventListener('change',reset);
+addEventListener('hashchange',()=>{const x=$('nav').scrollLeft;reset();$('nav').scrollLeft=x;if(scrollY>$('q').offsetTop)$('count').scrollIntoView()});
+$('more').addEventListener('click',()=>{shown+=PAGE;draw()});
+$('list').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy){const old='Copy install';try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent=b.dataset.copy;return}setTimeout(()=>b.textContent=old,1600)}
+  else{const k=b.dataset.save;saved.has(k)?saved.delete(k):saved.add(k);try{localStorage.setItem('saved',JSON.stringify([...saved]))}catch{}
+    b.textContent=saved.has(k)?'Saved':'Save';b.setAttribute('aria-pressed',saved.has(k));const s=$('nav').querySelector('[href="#saved"] span');if(s)s.textContent=saved.size}});
+fetch('repos.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;for(const x of d.topics)names[x.id]=x.name;names.saved='Saved';
+  const box=s=>({includes:x=>has(s,x)});
+  for(const r of d.repos){r.N=box(r.n.toLowerCase());r.S=box((r.o+' '+r.d).toLowerCase());r.K=box(r.k.join(' ').toLowerCase());r.T=box(r.t.map(x=>x+' '+names[x]).join(' ').toLowerCase())}
+  $('intro').textContent=`${d.repos.length.toLocaleString()} GitHub repositories with real Claude skills inside, arranged by topic and ranked by stars.`;
+  $('date').textContent='Data collected from GitHub on '+d.updated+'.';draw()}).catch(()=>{$('count').textContent='The directory could not load. Refresh to try again.'});
+}</script></body></html>
